@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --app-bg: #f8fafc;
+  --app-surface: #ffffff;
+  --app-surface-muted: #f8fafc;
+  --app-surface-hover: #f1f5f9;
+  --app-border: #e2e8f0;
+  --app-border-strong: #cbd5e1;
+  --app-text: #0f172a;
+  --app-text-muted: #64748b;
+  --app-text-subtle: #94a3b8;
+  --app-primary: #2563eb;
+  --app-primary-hover: #1d4ed8;
+  --app-primary-soft: #dbeafe;
+  --app-danger: #dc2626;
+  --app-danger-soft: #fee2e2;
+  --app-success-soft: #dcfce7;
+  --app-warning-soft: #fef3c7;
+  --app-overlay: rgba(2, 6, 23, 0.5);
+  --app-shadow: 0 1px 2px 0 rgb(15 23 42 / 0.05);
+}
+
+.dark {
+  color-scheme: dark;
+  --app-bg: #020617;
+  --app-surface: #0f172a;
+  --app-surface-muted: #1e293b;
+  --app-surface-hover: #1e293b;
+  --app-border: #334155;
+  --app-border-strong: #475569;
+  --app-text: #f8fafc;
+  --app-text-muted: #cbd5e1;
+  --app-text-subtle: #94a3b8;
+  --app-primary: #3b82f6;
+  --app-primary-hover: #60a5fa;
+  --app-primary-soft: rgba(59, 130, 246, 0.18);
+  --app-danger: #f87171;
+  --app-danger-soft: rgba(239, 68, 68, 0.18);
+  --app-success-soft: rgba(34, 197, 94, 0.18);
+  --app-warning-soft: rgba(245, 158, 11, 0.2);
+  --app-overlay: rgba(2, 6, 23, 0.72);
+  --app-shadow: 0 1px 2px 0 rgb(2 6 23 / 0.45);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--app-bg);
+  color: var(--app-text);
+  font-family: Inter, system-ui, sans-serif;
+}
+
+::selection {
+  background: var(--app-primary-soft);
+  color: var(--app-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Keep loading indicators understandable when motion is reduced. */
+  .animate-spin {
+    animation-duration: 1.6s !important;
+    animation-iteration-count: infinite !important;
+  }
+}
